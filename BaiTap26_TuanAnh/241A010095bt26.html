@@ -1,0 +1,798 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>241A010095 - Bài tập 26</title>
+
+    <style>
+      /* ================= CSS ================= */
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: Arial, sans-serif;
+        background: #f3f6fc;
+        color: #172033;
+      }
+
+      header {
+        background: #17233d;
+        color: white;
+        padding: 20px 7%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 15px;
+      }
+
+      header h2 {
+        color: #ff914d;
+      }
+
+      nav a {
+        color: white;
+        text-decoration: none;
+        margin-left: 20px;
+        font-size: 14px;
+      }
+
+      nav a:hover {
+        color: #ff914d;
+      }
+
+      .container {
+        width: 90%;
+        max-width: 1100px;
+        margin: 30px auto;
+      }
+
+      .intro {
+        background: linear-gradient(120deg, #17233d, #34518c);
+        color: white;
+        padding: 35px;
+        border-radius: 15px;
+        margin-bottom: 25px;
+      }
+
+      .intro h1 {
+        font-size: 32px;
+        margin-bottom: 12px;
+      }
+
+      .intro p {
+        line-height: 1.8;
+      }
+
+      .student {
+        background: white;
+        padding: 20px;
+        border-radius: 12px;
+        margin-bottom: 25px;
+        border: 1px solid #e2e7f0;
+      }
+
+      .student h3 {
+        color: #4667f5;
+        margin-bottom: 10px;
+      }
+
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 15px;
+        margin-bottom: 20px;
+      }
+
+      .stat {
+        background: white;
+        padding: 18px;
+        border-radius: 12px;
+        text-align: center;
+        box-shadow: 0 3px 12px #00000008;
+      }
+
+      .stat p {
+        font-size: 12px;
+        color: #777;
+        margin-bottom: 10px;
+      }
+
+      .stat h2 {
+        color: #4667f5;
+        font-size: 25px;
+      }
+
+      .game-box {
+        background: white;
+        padding: 20px;
+        border-radius: 15px;
+        border: 1px solid #e2e7f0;
+      }
+
+      .controls {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-bottom: 15px;
+      }
+
+      select,
+      button {
+        padding: 11px 16px;
+        border-radius: 8px;
+        border: none;
+        font-size: 13px;
+        cursor: pointer;
+      }
+
+      select {
+        border: 1px solid #ddd;
+      }
+
+      button {
+        font-weight: bold;
+        transition: 0.2s;
+      }
+
+      button:hover {
+        opacity: 0.85;
+        transform: translateY(-1px);
+      }
+
+      .btn-start {
+        background: #4667f5;
+        color: white;
+      }
+
+      .btn-color {
+        background: #ff914d;
+        color: white;
+      }
+
+      .btn-player {
+        background: #17233d;
+        color: white;
+      }
+
+      #arena {
+        width: 100%;
+        height: 400px;
+        position: relative;
+        overflow: hidden;
+        background: #eaf0ff;
+        border: 2px solid #dce5ff;
+        border-radius: 10px;
+      }
+
+      #target {
+        width: 28px;
+        height: 28px;
+        position: absolute;
+        border-radius: 50%;
+        background: #ff783e;
+        border: 4px solid white;
+        box-shadow: 0 3px 12px #ff783e66;
+        cursor: pointer;
+      }
+
+      #message {
+        position: absolute;
+        top: 45%;
+        width: 100%;
+        text-align: center;
+        color: #33415c;
+        line-height: 1.8;
+      }
+
+      #message h3 {
+        font-size: 22px;
+      }
+
+      .leaderboard {
+        background: white;
+        padding: 22px;
+        border-radius: 12px;
+        margin-top: 20px;
+      }
+
+      .leaderboard h2 {
+        color: #4667f5;
+        margin-bottom: 15px;
+      }
+
+      .leaderboard li {
+        padding: 10px;
+        border-bottom: 1px solid #eee;
+      }
+
+      .leaderboard li span {
+        float: right;
+        font-weight: bold;
+      }
+
+      .guide {
+        background: white;
+        padding: 22px;
+        border-radius: 12px;
+        margin-top: 20px;
+        line-height: 2;
+      }
+
+      footer {
+        background: #17233d;
+        color: white;
+        text-align: center;
+        padding: 22px;
+        margin-top: 35px;
+      }
+
+      /* Hộp thoại kết quả */
+      .modal {
+        position: fixed;
+        inset: 0;
+        background: #0009;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+        z-index: 10;
+      }
+
+      .modal-content {
+        background: white;
+        width: 100%;
+        max-width: 380px;
+        padding: 30px;
+        border-radius: 15px;
+        text-align: center;
+      }
+
+      .modal-content h2 {
+        color: #4667f5;
+        margin-bottom: 15px;
+      }
+
+      .modal-content input {
+        width: 100%;
+        padding: 12px;
+        margin: 15px 0;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+      }
+
+      .modal-content button {
+        width: 100%;
+        margin-top: 8px;
+      }
+
+      .btn-save {
+        background: #4667f5;
+        color: white;
+      }
+
+      .btn-close {
+        background: #eee;
+      }
+
+      .hidden {
+        display: none !important;
+      }
+
+      @media (max-width: 700px) {
+        .stats {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        .controls {
+          flex-direction: column;
+          align-items: stretch;
+        }
+
+        .controls button,
+        .controls select {
+          width: 100%;
+        }
+
+        nav a {
+          margin-left: 5px;
+        }
+
+        #arena {
+          height: 400px;
+        }
+
+        .intro h1 {
+          font-size: 25px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- ================= TRANG CHỦ ================= -->
+
+    <header>
+      <h2>⚡ REACTION SPEED</h2>
+
+      <nav>
+        <a href="../trangchu.html">Bài 27</a>
+        <a href="../index.html">JavaLearn</a>
+        <a href="#home">Trang chủ</a>
+        <a href="#game">Trò chơi</a>
+        <a href="#guide">Hướng dẫn</a>
+      </nav>
+    </header>
+
+    <div class="container">
+      <section class="intro" id="home">
+        <h1>GAME KIỂM TRA TỐC ĐỘ PHẢN XẠ</h1>
+        <p>
+          Thử thách khả năng phản xạ chuột của bạn. Chinh phục 3 cấp độ và đạt
+          thành tích cao nhất!
+        </p>
+      </section>
+
+      <!-- THÔNG TIN SINH VIÊN -->
+
+      <section class="student">
+        <h3>THÔNG TIN SINH VIÊN</h3>
+        <p><b>Họ tên:</b> Tuấn Anh</p>
+        <p><b>Mã sinh viên:</b> 241A010095</p>
+        <p><b>Trường:</b> Đại học Văn Hiến</p>
+      </section>
+
+      <!-- ================= GAME ================= -->
+
+      <section id="game">
+        <h2 style="margin-bottom: 15px">🎮 Kiểm tra tốc độ phản xạ</h2>
+
+        <!-- THÔNG SỐ GAME -->
+
+        <div class="stats">
+          <div class="stat">
+            <p>ĐIỂM SỐ</p>
+            <h2 id="score">0</h2>
+          </div>
+
+          <div class="stat">
+            <p>THỜI GIAN</p>
+            <h2 id="time">30s</h2>
+          </div>
+
+          <div class="stat">
+            <p>LEVEL</p>
+            <h2 id="level">1</h2>
+          </div>
+
+          <div class="stat">
+            <p>ĐIỂM LEVEL</p>
+            <h2 id="levelScore">0/6</h2>
+          </div>
+        </div>
+
+        <div class="game-box">
+          <!-- CÁC NÚT ĐIỀU KHIỂN -->
+
+          <div class="controls">
+            <div>
+              <label>Thời gian chơi:</label>
+
+              <select id="duration">
+                <option value="15">15 giây</option>
+                <option value="30" selected>30 giây</option>
+                <option value="45">45 giây</option>
+                <option value="60">60 giây</option>
+                <option value="90">90 giây</option>
+              </select>
+            </div>
+
+            <button class="btn-color" id="colorBtn">🎨 Đổi màu nền</button>
+
+            <button class="btn-player" id="playerBtn">👤 Người chơi</button>
+
+            <button class="btn-start" id="startBtn">▶ Bắt đầu chơi</button>
+          </div>
+
+          <!-- KHU VỰC CHƠI -->
+
+          <div id="arena">
+            <div id="message">
+              <h3>Sẵn sàng thử thách?</h3>
+              <p>Nhấn Bắt đầu chơi để bắt đầu.</p>
+            </div>
+
+            <button id="target" class="hidden"></button>
+          </div>
+
+          <p id="status" style="margin-top: 12px; color: #777">
+            Đang chờ bắt đầu trò chơi...
+          </p>
+        </div>
+      </section>
+
+      <!-- BẢNG XẾP HẠNG -->
+
+      <section class="leaderboard">
+        <h2>🏆 TOP 5 NGƯỜI CHƠI</h2>
+
+        <ol id="topPlayers">
+          <li>Chưa có người chơi</li>
+        </ol>
+      </section>
+
+      <!-- HƯỚNG DẪN -->
+
+      <section class="guide" id="guide">
+        <h2>📖 HƯỚNG DẪN TRÒ CHƠI</h2>
+
+        <p>1. Chọn thời gian chơi mong muốn.</p>
+        <p>2. Nhấn nút Bắt đầu chơi.</p>
+        <p>3. Click vào hình tròn màu cam để ghi điểm.</p>
+        <p>4. Đạt 5/6 điểm để chuyển sang Level tiếp theo.</p>
+        <p>5. Level 1: Tốc độ chậm.</p>
+        <p>6. Level 2: Tốc độ trung bình.</p>
+        <p>7. Level 3: Tốc độ nhanh.</p>
+        <p>8. Hết giờ, trò chơi tự động kết thúc và hiển thị điểm.</p>
+      </section>
+    </div>
+
+    <footer>© 2026 - Bài tập 26 - Tuấn Anh - 241A010095</footer>
+
+    <!-- ================= HỘP THOẠI KẾT QUẢ ================= -->
+
+    <div class="modal hidden" id="resultModal">
+      <div class="modal-content">
+        <h2>🏆 KẾT QUẢ TRÒ CHƠI</h2>
+
+        <h1 id="finalScore">0 điểm</h1>
+
+        <p id="finalLevel"></p>
+
+        <input
+          type="text"
+          id="playerName"
+          placeholder="Nhập tên người chơi"
+          value="Tuấn Anh"
+          maxlength="24"
+        />
+
+        <button class="btn-save" id="saveBtn">Lưu thành tích</button>
+
+        <button class="btn-close" id="closeBtn">Đóng</button>
+      </div>
+    </div>
+
+    <!-- ================= JAVASCRIPT ================= -->
+
+    <script>
+      // CẤU HÌNH 3 LEVEL
+
+      const levels = [
+        { name: "Level 1", speed: 1000 },
+        { name: "Level 2", speed: 700 },
+        { name: "Level 3", speed: 450 },
+      ];
+
+      // Mỗi Level tối đa 6 điểm.
+      // Phải đạt hơn 2/3, tức là ít nhất 5 điểm.
+
+      const MAX_POINTS = 6;
+      const PROMOTION_SCORE = 5;
+
+      const STUDENT_ID = "241A010095";
+
+      // LẤY CÁC PHẦN TỬ HTML
+
+      const arena = document.getElementById("arena");
+      const target = document.getElementById("target");
+
+      const scoreEl = document.getElementById("score");
+      const timeEl = document.getElementById("time");
+      const levelEl = document.getElementById("level");
+      const levelScoreEl = document.getElementById("levelScore");
+
+      const startBtn = document.getElementById("startBtn");
+      const durationSelect = document.getElementById("duration");
+      const message = document.getElementById("message");
+
+      const resultModal = document.getElementById("resultModal");
+
+      // BIẾN LƯU TRẠNG THÁI GAME
+
+      let score = 0;
+      let timeLeft = 30;
+
+      let levelIndex = 0;
+      let levelHits = 0;
+
+      let running = false;
+
+      let countdownTimer = null;
+      let movementTimer = null;
+
+      let lastResult = null;
+
+      // CẬP NHẬT THÔNG SỐ
+
+      function updateStats() {
+        scoreEl.textContent = score;
+
+        timeEl.textContent = timeLeft + "s";
+
+        levelEl.textContent = levelIndex + 1;
+
+        levelScoreEl.textContent = levelHits + "/" + MAX_POINTS;
+      }
+
+      // ĐỔI VỊ TRÍ MỤC TIÊU NGẪU NHIÊN
+
+      function moveTarget() {
+        if (!running) return;
+
+        let maxLeft = arena.clientWidth - target.offsetWidth;
+
+        let maxTop = arena.clientHeight - target.offsetHeight;
+
+        let randomLeft = Math.random() * maxLeft;
+
+        let randomTop = Math.random() * maxTop;
+
+        target.style.left = randomLeft + "px";
+
+        target.style.top = randomTop + "px";
+      }
+
+      // TẠO BỘ ĐẾM THỜI GIAN DI CHUYỂN
+
+      function resetMovementTimer() {
+        clearInterval(movementTimer);
+
+        if (running) {
+          movementTimer = setInterval(moveTarget, levels[levelIndex].speed);
+        }
+      }
+
+      // KIỂM TRA LÊN LEVEL
+
+      function checkLevelUp() {
+        if (levelHits >= PROMOTION_SCORE && levelIndex < 2) {
+          levelIndex++;
+
+          levelHits = 0;
+
+          resetMovementTimer();
+
+          alert("Chúc mừng! Bạn đã đạt Level " + (levelIndex + 1));
+        }
+      }
+
+      // CLICK TRÚNG MỤC TIÊU
+
+      target.addEventListener("click", function (event) {
+        event.stopPropagation();
+
+        if (!running) return;
+
+        score++;
+
+        levelHits++;
+
+        checkLevelUp();
+
+        updateStats();
+
+        moveTarget();
+      });
+
+      // BẮT ĐẦU GAME
+
+      function startGame() {
+        if (running) return;
+
+        clearInterval(countdownTimer);
+
+        clearInterval(movementTimer);
+
+        score = 0;
+
+        levelIndex = 0;
+
+        levelHits = 0;
+
+        timeLeft = Number(durationSelect.value);
+
+        running = true;
+
+        resultModal.classList.add("hidden");
+
+        message.classList.add("hidden");
+
+        target.classList.remove("hidden");
+
+        durationSelect.disabled = true;
+
+        startBtn.disabled = true;
+
+        startBtn.textContent = "Đang chơi...";
+
+        document.getElementById("status").textContent =
+          "Trò chơi đang diễn ra!";
+
+        updateStats();
+
+        moveTarget();
+
+        resetMovementTimer();
+
+        // ĐẾM NGƯỢC THỜI GIAN
+
+        countdownTimer = setInterval(function () {
+          timeLeft--;
+
+          updateStats();
+
+          if (timeLeft <= 0) {
+            endGame();
+          }
+        }, 1000);
+      }
+
+      // KẾT THÚC GAME
+
+      function endGame() {
+        if (!running) return;
+
+        running = false;
+
+        clearInterval(countdownTimer);
+
+        clearInterval(movementTimer);
+
+        target.classList.add("hidden");
+
+        durationSelect.disabled = false;
+
+        startBtn.disabled = false;
+
+        startBtn.textContent = "↻ Chơi lại";
+
+        message.classList.remove("hidden");
+
+        message.innerHTML =
+          "<h3>Hết giờ!</h3>" + "<p>Bạn đạt được " + score + " điểm.</p>";
+
+        document.getElementById("status").textContent = "Trò chơi đã kết thúc.";
+
+        lastResult = {
+          score: score,
+          level: levels[levelIndex].name,
+          date: new Date().toISOString(),
+        };
+
+        document.getElementById("finalScore").textContent = score + " điểm";
+
+        document.getElementById("finalLevel").textContent =
+          "Bạn đã đạt đến " + levels[levelIndex].name;
+
+        resultModal.classList.remove("hidden");
+      }
+
+      // NÚT BẮT ĐẦU
+
+      startBtn.addEventListener("click", startGame);
+
+      // ĐỔI MÀU NỀN NGẪU NHIÊN
+
+      document
+        .getElementById("colorBtn")
+        .addEventListener("click", function () {
+          let hue = Math.floor(Math.random() * 360);
+
+          arena.style.backgroundColor = `hsl(${hue}, 75%, 90%)`;
+        });
+
+      // HIỂN THỊ NGƯỜI CHƠI
+
+      document
+        .getElementById("playerBtn")
+        .addEventListener("click", function () {
+          alert("Người chơi: Tuấn Anh\n" + "Mã sinh viên: " + STUDENT_ID);
+        });
+
+      // ĐỌC BẢNG XẾP HẠNG
+
+      function getLeaderboard() {
+        try {
+          return JSON.parse(localStorage.getItem("reactionSpeedTop5") || "[]");
+        } catch (error) {
+          return [];
+        }
+      }
+
+      // HIỂN THỊ TOP 5
+
+      function renderLeaderboard() {
+        let list = document.getElementById("topPlayers");
+
+        let records = getLeaderboard();
+
+        list.innerHTML = "";
+
+        if (records.length === 0) {
+          list.innerHTML = "<li>Chưa có người chơi</li>";
+
+          return;
+        }
+
+        records.forEach(function (record) {
+          let li = document.createElement("li");
+
+          li.textContent = record.name + " - " + record.level;
+
+          let span = document.createElement("span");
+
+          span.textContent = record.score + " điểm";
+
+          li.appendChild(span);
+
+          list.appendChild(li);
+        });
+      }
+
+      // LƯU THÀNH TÍCH
+
+      document.getElementById("saveBtn").addEventListener("click", function () {
+        if (!lastResult) return;
+
+        let name = document.getElementById("playerName").value.trim();
+
+        if (name === "") {
+          name = "Người chơi";
+        }
+
+        let records = getLeaderboard();
+
+        records.push({
+          name: name,
+
+          score: lastResult.score,
+
+          level: lastResult.level,
+
+          date: lastResult.date,
+        });
+
+        // SẮP XẾP ĐIỂM TỪ CAO ĐẾN THẤP
+
+        records.sort(function (a, b) {
+          return b.score - a.score;
+        });
+        localStorage.setItem(
+          "reactionSpeedTop5",
+          JSON.stringify(records.slice(0, 5)),
+        );
+
+        renderLeaderboard();
+
+        resultModal.classList.add("hidden");
+
+        alert("Đã lưu thành tích thành công!");
+      });
+      document
+        .getElementById("closeBtn")
+        .addEventListener("click", function () {
+          resultModal.classList.add("hidden");
+        });
+      updateStats();
+
+      renderLeaderboard();
+    </script>
+  </body>
+</html>

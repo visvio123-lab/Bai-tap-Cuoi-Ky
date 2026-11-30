@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>JavaLearn</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header>
+      <a class="logo" href="index.html">☕ JavaLearn</a>
+      <nav>
+        <a href="#home">Trang chủ</a><a href="#chapters">Chương học</a
+        ><a href="#practice">Thực hành</a><a href="#assignments">Bài 25–26</a
+        ><a href="#about">Giới thiệu</a>
+      </nav>
+      <div class="header-actions">
+        <a class="mini-link" href="baitap25.html">Bài 25</a
+        ><a class="mini-link" href="BaiTap26_TuanAnh/241A010095bt26.html"
+          >Bài 26</a
+        ><button id="loginOpen">Đăng nhập / Phân quyền</button>
+      </div>
+    </header>
+    <section class="hero" id="home">
+      <div>
+        <small>JAVA PROGRAMMING LEARNING PLATFORM</small>
+        <h1>Chinh phục Java,<br /><em>từng dòng code.</em></h1>
+        <p>
+          Học lý thuyết, luyện bài tập theo cấp độ và kiểm tra kiến thức trực
+          tiếp.
+        </p>
+        <a class="primary" href="#chapters">Khám phá bài học →</a>
+      </div>
+      <pre>
+public class Welcome {\n  public static void main(String[] args) {\n    System.out.println("Hello, Java!");\n  }\n}</pre
+      >
+    </section>
+    <section id="chapters">
+      <small>LỘ TRÌNH HỌC TẬP</small>
+      <h2>Khám phá các chương học</h2>
+      <div class="cards" id="chaptersBox"></div>
+    </section>
+    <section id="practice">
+      <small>JAVA PRACTICE LAB</small>
+      <h2>Khu vực thực hành</h2>
+      <div class="layout">
+        <aside>
+          <button data-panel="student">Sinh viên làm bài</button
+          ><button data-panel="teacher">Giáo viên quản lý</button
+          ><button data-panel="results">Kết quả học tập</button>
+        </aside>
+        <main>
+          <div class="panel active" id="student">
+            <h3>Thông tin sinh viên</h3>
+            <div class="grid">
+              <label
+                >Họ tên<input
+                  id="studentName"
+                  placeholder="Nhập họ tên" /></label
+              ><label
+                >Mã sinh viên<input
+                  id="studentId"
+                  placeholder="Nhập mã SV" /></label
+              ><label
+                >Hình thức<select id="mode">
+                  <option value="check">Kiểm tra (1 bài)</option>
+                  <option value="exam">Thi (2–3 bài)</option>
+                </select></label
+              ><label
+                >Mức độ<select id="level">
+                  <option value="all">Tất cả</option>
+                  <option>Dễ</option>
+                  <option>Trung bình</option>
+                  <option>Khó</option>
+                </select></label
+              >
+            </div>
+            <h3>Danh sách bài tập</h3>
+            <div id="tasks"></div>
+            <p id="selection">Chưa chọn bài tập</p>
+            <button class="primary" id="start">Bắt đầu làm bài</button>
+            <div id="workspace" class="hidden">
+              <hr />
+              <h3 id="taskTitle"></h3>
+              <p id="taskDesc"></p>
+              <div class="samples">
+                <div><b>Input mẫu</b><code id="sampleIn"></code></div>
+                <div><b>Output mẫu</b><code id="sampleOut"></code></div>
+              </div>
+              <label
+                >Lời giải Java<textarea
+                  id="javaCode"
+                  rows="10"
+                  placeholder="public class Main { ... }"
+                ></textarea></label
+              ><label
+                >Đầu ra dự đoán (mỗi test một dòng)<textarea
+                  id="outputs"
+                  rows="5"
+                  placeholder="Nhập kết quả từng test, mỗi dòng một kết quả"
+                ></textarea></label
+              ><button class="primary" id="submit">Nộp bài và chấm điểm</button>
+              <div id="grade"></div>
+              <button id="next" class="hidden">Bài tiếp theo</button>
+            </div>
+          </div>
+          <div class="panel hidden" id="teacher">
+            <h3>Tạo bài tập và bộ test</h3>
+            <p class="hint">
+              Chỉ giáo viên mới được tạo bài. Mã giáo viên demo: JAVA2026.
+            </p>
+            <div class="grid">
+              <label>Tên bài<input id="newTitle" /></label
+              ><label
+                >Chương<select id="newChapter">
+                  <option>Chương 1</option>
+                  <option>Chương 2</option>
+                  <option>Chương 3</option>
+                </select></label
+              ><label
+                >Mức độ<select id="newLevel">
+                  <option>Dễ</option>
+                  <option>Trung bình</option>
+                  <option>Khó</option>
+                </select></label
+              ><label>Input mẫu<input id="newIn" /></label
+              ><label>Output mẫu<input id="newOut" /></label>
+            </div>
+            <label>Đề bài<textarea id="newDesc" rows="3"></textarea></label
+            ><label
+              >Bộ test (mỗi dòng: input | output)<textarea
+                id="newTests"
+                rows="5"
+                placeholder="2 3 | 5"
+              ></textarea></label
+            ><button class="primary" id="addTask">Lưu bài tập</button>
+            <hr />
+            <h3>Tạo đề thi</h3>
+            <label
+              >Tên đề thi<input id="examName" placeholder="Đề thi Java"
+            /></label>
+            <div id="examChoices"></div>
+            <button class="primary" id="saveExam">Lưu đề thi (2–3 bài)</button>
+            <div id="examSaved"></div>
+            <hr />
+            <h3>Danh sách bài tập</h3>
+            <div id="teacherTasks"></div>
+          </div>
+          <div class="panel hidden" id="results">
+            <h3>Bảng kết quả</h3>
+            <button id="export">Xuất CSV</button>
+            <div id="resultTable"></div>
+          </div>
+        </main>
+      </div>
+    </section>
+    <section id="assignments" class="assignment-section">
+      <small>SẢN PHẨM HỌC TẬP</small>
+      <h2>Liên kết bài tập 25, 26 và 27</h2>
+      <p class="assignment-intro">
+        Chọn bài tập để xem kết quả hoặc trải nghiệm sản phẩm đã thực hiện.
+      </p>
+      <div class="assignment-grid">
+        <article class="assignment-card">
+          <span class="assignment-number">25</span>
+          <h3>Bài tập 25 – Kết quả Quiz</h3>
+          <p>Xem hai ảnh kết quả bài kiểm tra do sinh viên cung cấp.</p>
+          <a class="primary" href="baitap25.html">Xem Bài 25 →</a>
+        </article>
+        <article class="assignment-card">
+          <span class="assignment-number">26</span>
+          <h3>Bài tập 26 – Reaction Speed</h3>
+          <p>
+            Trò chơi kiểm tra tốc độ phản xạ với các cấp độ và bảng xếp hạng.
+          </p>
+          <a class="primary" href="BaiTap26_TuanAnh/241A010095bt26.html"
+            >Chơi Bài 26 →</a
+          >
+        </article>
+        <article class="assignment-card">
+          <span class="assignment-number">27</span>
+          <h3>Bài tập 27 – JavaLearn</h3>
+          <p>
+            Website hỗ trợ học Java, luyện tập theo mức độ và quản lý kết quả.
+          </p>
+          <a class="primary" href="#chapters">Vào học Java →</a>
+        </article>
+      </div>
+    </section>
+    <section id="about">
+      <small>VỀ JAVaLEARN</small>
+      <h2>Học chủ động. Tiến bộ mỗi ngày.</h2>
+      <p>
+        JavaLearn hỗ trợ học môn Lập trình Java thông qua bài giảng, ví dụ, bài
+        tập và đánh giá kết quả.
+      </p>
+      <p class="hint">Bài tập thực hành HTML, CSS, JavaScript – Bài 27.</p>
+      <a href="trangchu.html">Thông tin sinh viên thực hiện ↗</a>
+    </section>
+    <footer>JavaLearn · Website hỗ trợ học lập trình Java · 2026</footer>
+    <div class="modal hidden" id="login">
+      <div class="dialog">
+        <button id="close">×</button>
+        <h2>Đăng nhập hệ thống</h2>
+        <label>Họ tên<input id="loginName" /></label
+        ><label
+          >Mã truy cập giáo viên<input
+            id="pin"
+            type="password"
+            placeholder="JAVA2026" /></label
+        ><button id="asStudent">Vào với vai trò Sinh viên</button
+        ><button class="primary" id="asTeacher">
+          Vào với vai trò Giáo viên
+        </button>
+      </div>
+    </div>
+    <script src="js/app.js"></script>
+  </body>
+</html>
